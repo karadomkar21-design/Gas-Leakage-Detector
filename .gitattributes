@@ -1,2 +1,67 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+const int gasSensor = A0;
+const int buzzer = 8;
+const int motor = 9;
+const int led = 7;
+
+int threshold = 350;    // Adjust after calibration
+
+void setup() {
+  pinMode(buzzer, OUTPUT);
+  pinMode(motor, OUTPUT);
+  pinMode(led, OUTPUT);
+
+  digitalWrite(buzzer, LOW);
+  digitalWrite(motor, LOW);
+  digitalWrite(led, LOW);
+
+  Serial.begin(9600);
+}
+
+void loop() {
+
+  int gasValue = analogRead(gasSensor);
+
+  Serial.print("Gas Value: ");
+  Serial.println(gasValue);
+
+  if (gasValue > threshold) {
+
+    digitalWrite(led, HIGH);
+
+    // Loud warning
+    tone(buzzer, 1000);
+
+    // Vibrate continuously
+    digitalWrite(motor, HIGH);
+
+  }
+  else {
+
+    digitalWrite(led, LOW);
+
+    noTone(buzzer);
+
+    digitalWrite(motor, LOW);
+  }
+
+  delay(100);
+}
+  if (gasValue > threshold) {
+
+    digitalWrite(led, HIGH);
+
+    tone(buzzer, 1200);
+    digitalWrite(motor, HIGH);
+    delay(300);
+
+    noTone(buzzer);
+    digitalWrite(motor, LOW);
+    delay(200);
+
+}
+  else {
+
+    digitalWrite(led, LOW);
+    noTone(buzzer);
+    digitalWrite(motor, LOW);
+}
